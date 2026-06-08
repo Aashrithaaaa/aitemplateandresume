@@ -1,0 +1,190 @@
+/* Main container */
+.rich-editor {
+  width: 100%;
+}
+
+/* Editor wrapper */
+/* .editor-wrapper {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.editor-wrapper:focus-within {
+  border-color: #6366f1;
+} */
+
+/* Editor content - DEFAULT font only (will be overridden by inline styles) */
+.ProseMirror {
+  outline: none;
+  /* padding: 32px 40px; */
+  min-height: 0 !important;
+  height: auto !important;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #1f2937;
+  font-family: "Times New Roman", Times, serif;
+}
+
+/* Everything flows together */
+.ProseMirror > * {
+  margin: 0 0 0.5em 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.ProseMirror p {
+  margin-bottom: 0.8em;
+}
+
+.ProseMirror h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0.8em 0 0.3em;
+}
+
+.ProseMirror h2 {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0.6em 0 0.3em;
+}
+
+.ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  margin: 16px 0;
+  display: block;
+}
+
+/* Remove any box styling */
+.ProseMirror div,
+.ProseMirror section,
+.ProseMirror article,
+.ProseMirror figure {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 0 0.5em 0 !important;
+  box-shadow: none !important;
+}
+
+/* Floating toolbar - FIXED POSITION */
+.floating-toolbar {
+  position: fixed;
+  transform: translateX(-50%);
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #ffffff;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+}
+
+.floating-toolbar button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 32px;
+  color: #374151;
+  transition: all 0.2s ease;
+}
+
+.floating-toolbar button:hover {
+  background: #f3f4f6;
+}
+
+.floating-toolbar button.active {
+  background: #e0e7ff;
+  color: #4f46e5;
+}
+
+.floating-toolbar select {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 80px;
+}
+
+.floating-toolbar select:hover {
+  border-color: #6366f1;
+  background: #f9fafb;
+}
+
+.floating-toolbar select:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background: #e5e7eb;
+  margin: 0 4px;
+}
+.rich-editor {
+  height: auto !important;
+}
+
+.editor-wrapper {
+  height: auto !important;
+}
+
+/* Color input styling */
+.floating-toolbar input[type="color"] {
+  width: 32px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #fff;
+}
+
+.floating-toolbar input[type="color"]:hover {
+  border-color: #6366f1;
+}
+
+::selection {
+  background: #c7d2fe;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .ProseMirror {
+    padding: 20px 24px;
+  }
+
+  .floating-toolbar {
+    padding: 4px 8px;
+    gap: 2px;
+  }
+
+  .floating-toolbar button,
+  .floating-toolbar select {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+
+  .floating-toolbar select {
+    max-width: 80px;
+  }
+
+  .floating-toolbar input[type="color"] {
+    width: 28px;
+    height: 28px;
+  }
+}
